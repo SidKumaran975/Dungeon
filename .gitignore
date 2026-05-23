@@ -1,0 +1,8 @@
+.idea/
+.venv/
+.vscode/
+dungeon_save_*.json
+__pycache__/
+file
+test
+.DS_Store

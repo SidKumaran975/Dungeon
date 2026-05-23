@@ -22,7 +22,13 @@ def run_game():
         #attack methodology
         if player_choice == 1:
             player_damage = random.randint(5,10)
-            enemy_hp -= player_damage
+            #crit logic
+            crit_chance = random.randint(1,100)
+            crit_damage= random.randinit(1,20)
+            if crit_chance > 45:
+                enemy_hp -= player_damage + crit_damage
+            else:
+                enemy_hp -= player_damage
         #Heal methodology
         elif player_choice == 2:
             heal = random.randint(5,15)
@@ -35,6 +41,7 @@ def run_game():
         if enemy_hp > 0:
             enemy_damage = random.randint(5,15)
             player_hp -= enemy_damage
+            player_hp = max(0,player_hp)
 
         print(f"your health is: {player_hp}, enemy health is: {enemy_hp}")
     #win conditions and rewards
